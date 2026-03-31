@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gardens | المنصة الشاملة لخدمات البستنة</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #2d6a4f;
+            --secondary: #40916c;
+            --accent: #d4a373;
+            --light-bg: #f8faf8;
+            --dark-forest: #1b4332;
+            --text-dark: #2d3436;
+            --white: #ffffff;
+            --shadow-lg: 0 15px 35px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--light-bg); color: var(--text-dark); overflow-x: hidden; }
+
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 15px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+            position: fixed; width: 100%; top: 0; z-index: 2000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 900; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 8px; cursor: pointer; }
+
+        nav ul { display: flex; list-style: none; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--text-dark); text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 5px 10px; border-radius: 5px; transition: var(--transition); cursor: pointer; }
+        nav a:hover, nav a.active { background: var(--primary); color: white; }
+
+        .page-container {
+            padding-top: 90px;
+            min-height: 100vh;
+        }
+
+        .page {
+            display: none;
+            padding: 100px 8% 60px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .page-alt { background: #f0f7f4; }
+        
+        .title-box { text-align: center; margin-bottom: 50px; }
+        .title-box h2 { font-size: 2.8rem; color: var(--dark-forest); position: relative; padding-bottom: 15px; }
+        .title-box h2::after { content: ''; width: 60px; height: 4px; background: var(--accent); position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 20px; overflow: hidden; box-shadow: var(--shadow-lg); transition: var(--transition); border: 1px solid #eee; cursor: pointer; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.15); }
+        .card img { width: 100%; height: 220px; object-fit: cover; }
+        .card-body { padding: 25px; }
+        .price-tag { font-size: 1.5rem; color: var(--primary); font-weight: 900; margin: 15px 0; }
+
+        .checklist-item { display: flex; align-items: center; gap: 15px; background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.02); transition: var(--transition); }
+        .checklist-item:hover { background: #f0f7f0; transform: translateX(-5px); }
+        .check-box { width: 22px; height: 22px; cursor: pointer; transition: 0.2s; }
+        .check-box:checked { accent-color: var(--primary); transform: scale(1.1); }
+
+        .diary-area { width: 100%; padding: 20px; border-radius: 15px; border: 2px dashed var(--accent); font-size: 1.1rem; margin-top: 20px; transition: 0.3s; }
+        .diary-area:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(45,106,79,0.2); }
+
+        .jobs-table { width: 100%; border-collapse: collapse; background: white; border-radius: 15px; overflow: hidden; }
+        .jobs-table th, .jobs-table td { padding: 18px; text-align: right; border-bottom: 1px solid #f0f0f0; }
+        .jobs-table th { background: var(--primary); color: white; }
+        .jobs-table tr { transition: 0.2s; cursor: pointer; }
+        .jobs-table tr:hover { background: #f5f9f2; }
+
+        .contact-container { background: white; padding: 40px; border-radius: 30px; box-shadow: var(--shadow-lg); max-width: 800px; margin: 0 auto; }
+        .form-row { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
+        .input-group { flex: 1; display: flex; flex-direction: column; gap: 8px; }
+        input, select, textarea { padding: 14px; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; transition: 0.3s; }
+        input:focus, select:focus, textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 0 3px rgba(45,106,79,0.2); }
+        .submit-btn { background: var(--primary); color: white; padding: 15px 30px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; width: 100%; transition: 0.3s; }
+        .submit-btn:hover { background: var(--dark-forest); transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .submit-btn:active { transform: translateY(0); }
+
+        footer { background: #111; color: #999; padding: 60px 8% 30px; text-align: center; margin-top: 0; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px; margin-bottom: 40px; text-align: right; }
+        .footer-col h4 { color: white; margin-bottom: 20px; }
+        .footer-col ul { list-style: none; }
+        .footer-col li { margin-bottom: 10px; }
+        .footer-col a { color: #999; text-decoration: none; transition: 0.3s; cursor: pointer; }
+        .footer-col a:hover { color: var(--accent); }
+
+        .info-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+        }
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .toast-notification {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 50px;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        @keyframes slideIn {
+            from { transform: translateX(-100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.2rem; }
+            header { flex-direction: row; padding: 10px 5%; flex-wrap: wrap; }
+            .mobile-menu-btn { display: block; }
+            nav { display: none; width: 100%; margin-top: 10px; }
+            nav.active { display: block; }
+            nav ul { flex-direction: column; gap: 5px; }
+            nav ul li { text-align: center; }
+            .form-row { flex-direction: column; }
+            .page { padding-top: 120px; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a class="logo" onclick="showToast('🌿 مرحباً بك في Gardens! استكشف خدماتنا المميزة')">🌿 <span>GARDENS</span></a>
+        <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+        <nav id="mainNav">
+            <ul>
+                <li><a onclick="showPage('page1')" class="nav-link">الرئيسية</a></li>
+                <li><a onclick="showPage('page2')" class="nav-link">Oddbox</a></li>
+                <li><a onclick="showPage('page3')" class="nav-link">Flourish</a></li>
+                <li><a onclick="showPage('page4')" class="nav-link">Cottage</a></li>
+                <li><a onclick="showPage('page5')" class="nav-link">البيوت البلاستيكية</a></li>
+                <li><a onclick="showPage('page6')" class="nav-link">قائمة المهام</a></li>
+                <li><a onclick="showPage('page7')" class="nav-link">الأنشطة</a></li>
+                <li><a onclick="showPage('page8')" class="nav-link">الوظائف</a></li>
+                <li><a onclick="showPage('page9')" class="nav-link">المدونة</a></li>
+                <li><a onclick="showPage('page10')" class="nav-link">اتصل بنا</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-container">
+        <!-- الصفحة 1: الرئيسية -->
+        <div id="page1" class="page active-page" style="background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=1500'); background-size: cover; color: white;">
+            <div style="text-align: center; min-height: 70vh; display: flex; flex-direction: column; justify-content: center;">
+                <h1 style="font-size: 3.5rem; margin-bottom: 20px;">مرحباً بكم في عالم Gardens</h1>
+                <p style="font-size: 1.4rem; max-width: 800px; margin: 0 auto 30px;">نحن هنا لمساعدتكم في تحويل مساحاتكم الصغيرة إلى حدائق منتجة وجميلة عبر نظام اشتراكات ذكي وتعليمي.</p>
+                <div class="stats-grid" style="background: rgba(0,0,0,0.4); border-radius: 30px; padding: 20px;">
+                    <div><span style="font-size: 2rem; font-weight: 900;">5000+</span><br>عميل سعيد</div>
+                    <div><span style="font-size: 2rem; font-weight: 900;">120+</span><br>نوع نباتي</div>
+                    <div><span style="font-size: 2rem; font-weight: 900;">98%</span><br>رضا العملاء</div>
+                    <div><span style="font-size: 2rem; font-weight: 900;">15</span><br>شريك محلي</div>
+                </div>
+                <button onclick="showPage('page2')" class="submit-btn" style="width: auto; padding: 15px 50px; margin-top: 30px;">استكشف الصناديق</button>
+            </div>
+        </div>
+
+        <!-- الصفحة 2: Oddbox -->
+        <div id="page2" class="page page-alt">
+            <div class="title-box">
+                <h2>02. صندوق Oddbox</h2>
+                <p>إنقاذ الخضروات غير الكاملة - طعم رائع بسعر أقل</p>
+            </div>
+            <div class="grid-3" style="grid-template-columns: 1fr 1fr; align-items: center;">
+                <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=800" style="width: 100%; border-radius: 30px;" alt="Oddbox Veg">
+                <div>
+                    <div class="info-badge">خفض الهدر الغذائي بنسبة 40%</div>
+                    <h3>لماذا نختار Oddbox؟</h3>
+                    <p>هذا الصندوق مخصص لإنقاذ الخضروات غير التقليدية التي رفضتها محلات السوبر ماركت بسبب شكلها أو حجمها.</p>
+                    <ul style="margin: 20px 30px;">
+                        <li><strong>شحن أسبوعي طازج</strong> - نوصل لك الخضروات خلال 24 ساعة</li>
+                        <li><strong>بذور خضروات موسمية</strong> - كل صندوق يحتوي على 3 أنواع من البذور</li>
+                        <li><strong>تقليل الهدر الغذائي</strong> - نوفر 5 كجم من الطعام المهدر لكل صندوق</li>
+                    </ul>
+                    <div class="price-tag">12.00 د.أ / أسبوع <span style="font-size: 0.9rem; color: #666;">(شحن مجاني)</span></div>
+                    <button class="submit-btn" onclick="subscribeBox('Oddbox', 12)">اشترك في Oddbox</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 3: Flourish -->
+        <div id="page3" class="page">
+            <div class="title-box">
+                <h2>03. صندوق Flourish</h2>
+                <p>للمزارع المحترف - كل ما تحتاجه في أربعة مواسم</p>
+            </div>
+            <div class="grid-3">
+                <div class="card" onclick="showToast('🌱 موسم الربيع: بذور عضوية عالية الجودة')">
+                    <div class="card-body">
+                        <div class="info-badge">موسم الربيع</div>
+                        <h3>🌱 بذور الخضروات الصيفية</h3>
+                        <p>طماطم كرزية، فلفل حلو، باذنجان، خيار، وريحان. جميع البذور عضوية 100%.</p>
+                    </div>
+                </div>
+                <div class="card" onclick="showToast('🧼 منتجات طبيعية 100% آمنة للبيئة')">
+                    <div class="card-body">
+                        <div class="info-badge">منتجات طبيعية</div>
+                        <h3>🧼 العناية بالنبات</h3>
+                        <p>صابون طبيعي، سماد سائل عضوي، زيت النيم لمكافحة الآفات.</p>
+                    </div>
+                </div>
+                <div class="card" onclick="showToast('🛠️ أدوات احترافية متينة وعالية الجودة')">
+                    <div class="card-body">
+                        <div class="info-badge">أدوات احترافية</div>
+                        <h3>🛠️ عدة البستنة المتكاملة</h3>
+                        <p>مقص تقليم، قفازات، علبة ري، صواني بذور، وعلامات خشبية.</p>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <div class="price-tag">45.00 د.أ / سنوياً <span style="font-size: 0.9rem; color: #666;">(4 صناديق موسمية)</span></div>
+                <button class="submit-btn" style="width: 300px;" onclick="subscribeBox('Flourish', 45)">اطلب Flourish الآن</button>
+            </div>
+        </div>
+
+        <!-- الصفحة 4: Cottage -->
+        <div id="page4" class="page page-alt">
+            <div class="title-box">
+                <h2>04. صندوق الكوخ Cottage</h2>
+                <p>سحر الزهور البرية - ازرع الجمال البري في حديقتك</p>
+            </div>
+            <div class="grid-3">
+                <div style="grid-column: span 2;">
+                    <p style="font-size: 1.2rem; margin-bottom: 20px;">استمتع بجمال الطبيعة الريفية مع صندوق الكوخ الشهري. نوفر لك بذور زهور برية نادرة مع بطاقات حقائق موسعة.</p>
+                    <div class="checklist-item">🌸 <strong>بذور زهور برية أصلية</strong> - 6 أنواع نادرة</div>
+                    <div class="checklist-item">📖 <strong>بطاقات تعليمية ملونة</strong> - معلومات عن الزراعة والرعاية</div>
+                    <div class="checklist-item">🎋 <strong>خيوط طبيعية وعلامات خشبية</strong> - لتنظيم حديقتك</div>
+                    <div class="price-tag" style="margin-top: 20px;">18 د.أ / شهرياً</div>
+                    <button class="submit-btn" style="width: 200px;" onclick="subscribeBox('Cottage', 18)">اشترك الآن</button>
+                </div>
+                <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&q=80&w=400" style="border-radius: 20px; width: 100%;" alt="Wildflowers">
+            </div>
+        </div>
+
+        <!-- الصفحة 5: البيوت البلاستيكية -->
+        <div id="page5" class="page">
+            <div class="title-box">
+                <h2>05. دليل البيوت البلاستيكية المتقدم</h2>
+                <p>نصائح الخبراء لصيانة حديقتك وإنتاجية مضاعفة</p>
+            </div>
+            <div class="grid-3">
+                <div class="card" onclick="showToast('🌡️ درجة الحرارة المثالية: 25-30°C نهاراً')">
+                    <div class="card-body"><h4>🌡️ التحكم الحراري المتقدم</h4><p>كيفية تهوية البيت البلاستيكي في الصيف للحفاظ على رطوبة النباتات.</p></div>
+                </div>
+                <div class="card" onclick="showToast('💧 الري بالتنقيط يوفر 70% من المياه')">
+                    <div class="card-body"><h4>💧 نظام الري الذكي بالتنقيط</h4><p>استخدام علب الري المتوفرة لسقي الجذور مباشرة.</p></div>
+                </div>
+                <div class="card" onclick="showToast('🐞 وصفة طبيعية: ثوم + ماء لرش النباتات')">
+                    <div class="card-body"><h4>🐞 مكافحة الآفات الطبيعية</h4><p>طرق طبيعية للتخلص من الحشرات دون مواد كيميائية.</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 6: قائمة المهام -->
+        <div id="page6" class="page page-alt">
+            <div class="title-box">
+                <h2>06. قائمة المهام ودفتر النبات الذكي</h2>
+                <p>تابع تقدم عملك وسجل ملاحظاتك باحترافية</p>
+            </div>
+            <div class="grid-3" style="grid-template-columns: 1fr 1fr;">
+                <div>
+                    <h4>✅ قائمة تحقق شهر مارس</h4>
+                    <div class="checklist-item"><input type="checkbox" class="check-box" onchange="updateChecklist(this)"> تنظيف التربة وإضافة السماد العضوي</div>
+                    <div class="checklist-item"><input type="checkbox" class="check-box" onchange="updateChecklist(this)"> زراعة بذور الزهور البرية والخضروات</div>
+                    <div class="checklist-item"><input type="checkbox" class="check-box" onchange="updateChecklist(this)"> فحص رطوبة البيت البلاستيكي</div>
+                    <div class="checklist-item"><input type="checkbox" class="check-box" onchange="updateChecklist(this)"> تقليم الأغصان الجافة وإزالة الأوراق</div>
+                </div>
+                <div>
+                    <h4>🗒️ دفتر ملاحظات النبات</h4>
+                    <textarea id="diaryNote" class="diary-area" rows="6" placeholder="سجل ملاحظاتك عن نمو النباتات..."></textarea>
+                    <button class="submit-btn" style="margin-top: 10px;" onclick="saveDiary()">💾 حفظ الملاحظة</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 7: الأنشطة -->
+        <div id="page7" class="page">
+            <div class="title-box">
+                <h2>07. الأنشطة التفاعلية والمجتمع</h2>
+                <p>انضم إلى مجتمع Gardens - تواصل، تعلم، واربح</p>
+            </div>
+            <div class="grid-3">
+                <div class="card" onclick="showToast('📸 مسابقة التصوير: أرسل صور حديقتك واربح جوائز شهرية!')">
+                    <div style="text-align: center; padding: 20px;"><span style="font-size: 3rem;">📸</span><h4>مسابقة التصوير الشهرية</h4><p>ارفع صور حديقتك وتنافس مع 500+ مشارك</p></div>
+                </div>
+                <div class="card" onclick="votePoll()">
+                    <div style="text-align: center; padding: 20px;"><span style="font-size: 3rem;">📊</span><h4>استطلاعات الرأي</h4><p>شارك في اختيار أنواع البذور للصناديق القادمة</p></div>
+                </div>
+                <div class="card" onclick="showToast('💬 جلسات الإرشاد كل خميس الساعة 7 مساءً على Zoom')">
+                    <div style="text-align: center; padding: 20px;"><span style="font-size: 3rem;">💬</span><h4>جلسات الإرشاد المباشر</h4><p>لقاءات أسبوعية مع مهندسين زراعيين</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 8: الوظائف -->
+        <div id="page8" class="page page-alt">
+            <div class="title-box">
+                <h2>08. الوظائف والتخصصات المتاحة</h2>
+                <p>انضم إلى فريق Gardens الخضر - بيئة عمل مرنة ومبتكرة</p>
+            </div>
+            <table class="jobs-table">
+                <thead><tr><th>المسمى الوظيفي</th><th>التخصص المطلوب</th><th>نوع الدوام</th></tr></thead>
+                <tbody>
+                    <tr onclick="applyJob('مستشار زراعي رقمي أول')"><td>مستشار زراعي رقمي أول</td><td>هندسة زراعية / علوم بيئة</td><td>عن بعد</td></tr>
+                    <tr onclick="applyJob('منسق صناديق الاشتراك')"><td>منسق صناديق الاشتراك</td><td>إدارة أعمال / لوجستيات</td><td>دوام كامل</td></tr>
+                    <tr onclick="applyJob('مصور محتوى نباتي')"><td>مصور محتوى نباتي</td><td>فنون بصرية / تصوير</td><td>عمل حر</td></tr>
+                </tbody>
+            </table>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="submit-btn" style="width: 250px;" onclick="showToast('📄 سيتم فتح نموذج التقديم قريباً! تابعونا')">📄 قدم سيرتك الذاتية</button>
+            </div>
+        </div>
+
+        <!-- الصفحة 9: المدونة -->
+        <div id="page9" class="page">
+            <div class="title-box">
+                <h2>09. مدونة Gardens الأسبوعية</h2>
+                <p>مقالات متخصصة، نصائح عملية، وأخبار الزراعة المستدامة</p>
+            </div>
+            <div class="grid-3">
+                <div class="card" onclick="showToast('📖 اقرأ المقال كاملاً على مدونتنا قريباً')">
+                    <img src="https://images.unsplash.com/photo-1523348837708-15d4a09cfac2?auto=format&fit=crop&q=80&w=400" alt="Blog">
+                    <div class="card-body"><h5>سر النجاح في زراعة الأسطح</h5><p>اكتشف كيف تحول سطح منزلك إلى غابة صغيرة من الخضروات</p></div>
+                </div>
+                <div class="card" onclick="showToast('📖 اقرأ المقال كاملاً على مدونتنا قريباً')">
+                    <img src="https://images.unsplash.com/photo-1416870213410-d9351579543e?auto=format&fit=crop&q=80&w=400" alt="Blog">
+                    <div class="card-body"><h5>البذور العضوية vs المهجنة</h5><p>ما الفرق بينهما وأيهما الأنسب لصحتك؟</p></div>
+                </div>
+                <div class="card" onclick="showToast('📖 اقرأ المقال كاملاً على مدونتنا قريباً')">
+                    <img src="https://images.unsplash.com/photo-1591857177580-dc82b9ac4e1e?auto=format&fit=crop&q=80&w=400" alt="Blog">
+                    <div class="card-body"><h5>مستقبل الغذاء في المدن</h5><p>كيف تساهم الحدائق المنزلية في تحقيق الأمن الغذائي</p></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- الصفحة 10: اتصل بنا -->
+        <div id="page10" class="page page-alt">
+            <div class="title-box">
+                <h2>10. اتصل بنا والطلبات الخاصة</h2>
+                <p>نحن هنا لمساعدتكم - استفسارات، شراكات، وهدايا مخصصة</p>
+            </div>
+            <div class="contact-container">
+                <form id="contactForm" onsubmit="return handleContactForm(event)">
+                    <div class="form-row">
+                        <div class="input-group"><label>الاسم الكامل</label><input type="text" id="contactName" placeholder="أدخل اسمك" required></div>
+                        <div class="input-group"><label>البريد الإلكتروني</label><input type="email" id="contactEmail" placeholder="example@mail.com" required></div>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 20px;">
+                        <label>نوع الطلب</label>
+                        <select id="contactType"><option>استفسار عن اشتراك</option><option>صناديق هدايا للشركات</option><option>استشارة زراعية</option><option>أخرى</option></select>
+                    </div>
+                    <div class="input-group" style="margin-bottom: 20px;">
+                        <label>رسالتك</label>
+                        <textarea id="contactMessage" rows="4" placeholder="كيف يمكننا مساعدتك؟" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">📧 إرسال الرسالة</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col"><h4>🌿 GARDENS</h4><p>نحن نحول المدن إلى غابات منتجة عبر تمكين الأفراد من الزراعة.</p></div>
+            <div class="footer-col">
+                <h4>روابط سريعة</h4>
+                <ul><li><a onclick="showPage('page1')">الرئيسية</a></li><li><a onclick="showPage('page2')">الصناديق</a></li><li><a onclick="showPage('page8')">الوظائف</a></li></ul>
+            </div>
+            <div class="footer-col"><h4>معلومات التواصل</h4><p>📍 الأردن، عمان</p><p>📞 079 1234 567</p><p>📧 hello@gardens.jo</p></div>
+            <div class="footer-col"><h4>النشرة البريدية</h4><input type="email" id="newsletterEmail" placeholder="بريدك الإلكتروني" style="padding: 8px; border-radius: 8px; width: 100%;"><button class="submit-btn" style="margin-top: 8px; padding: 8px;" onclick="subscribeNewsletter()">اشتراك</button></div>
+        </div>
+        <p style="border-top: 1px solid #333; padding-top: 20px;">جميع الحقوق محفوظة &copy; 2026 | Gardens | مشروع BTEC Unit 6</p>
+    </footer>
+
+    <script>
+        let completedTasks = 0;
+
+        function showToast(message) {
+            const toast = document.createElement('div');
+            toast.className = 'toast-notification';
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function toggleMobileMenu() {
+            const nav = document.getElementById('mainNav');
+            nav.classList.toggle('active');
+        }
+
+        function showPage(pageId) {
+            // إخفاء جميع الصفحات
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            // إظهار الصفحة المطلوبة
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active-page');
+            }
+            // تحديث الروابط النشطة
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            const activeLink = Array.from(document.querySelectorAll('.nav-link')).find(
+                link => link.getAttribute('onclick') === `showPage('${pageId}')`
+            );
+            if (activeLink) activeLink.classList.add('active');
+            
+            // إغلاق القائمة في الجوال
+            document.getElementById('mainNav').classList.remove('active');
+            
+            // تمرير لأعلى الصفحة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`✨ تم الانتقال إلى ${activePage.querySelector('.title-box h2')?.innerText || 'القسم المطلوب'}`);
+        }
+
+        function subscribeBox(boxName, price) {
+            showToast(`🎉 شكراً لاختيارك صندوق ${boxName}! سيتم التواصل معك لتأكيد الاشتراك بقيمة ${price} د.أ`);
+        }
+
+        function updateChecklist(checkbox) {
+            if(checkbox.checked) completedTasks++;
+            else completedTasks--;
+            showToast(`📋 تم إنجاز ${completedTasks} من المهام - استمر في الإنجاز!`);
+        }
+
+        function saveDiary() {
+            const note = document.getElementById('diaryNote').value;
+            if(note.trim()) {
+                localStorage.setItem('gardenDiary', note);
+                showToast('💾 تم حفظ ملاحظاتك بنجاح! يمكنك العودة إليها لاحقاً');
+            } else {
+                showToast('⚠️ الرجاء كتابة ملاحظة قبل الحفظ');
+            }
+        }
+
+        function votePoll() {
+            const options = ['بذور الطماطم الكرزية', 'بذور الريحان', 'بذور الخيار', 'بذور الفلفل الملون'];
+            const choice = prompt(`اختر نوع البذور للصندوق القادم:\n${options.map((o,i)=>`${i+1}. ${o}`).join('\n')}\n\nأدخل الرقم:`);
+            if(choice && choice >=1 && choice <=4) showToast(`📊 شكراً لتصويتك! اخترت ${options[choice-1]}`);
+            else if(choice) showToast('⚠️ الرجاء إدخال رقم صحيح من 1 إلى 4');
+        }
+
+        function applyJob(jobTitle) {
+            showToast(`💼 شكراً لاهتمامك بوظيفة ${jobTitle}! سيتم التواصل مع المرشحين خلال أسبوع`);
+        }
+
+        function handleContactForm(event) {
+            event.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const type = document.getElementById('contactType').value;
+            const message = document.getElementById('contactMessage').value;
+            if(name && email && message) {
+                showToast(`📨 شكراً ${name}! تم استلام رسالتك بنجاح. سنرد عليك خلال 24 ساعة`);
+                document.getElementById('contactForm').reset();
+            } else {
+                showToast('⚠️ الرجاء ملء جميع الحقول المطلوبة');
+            }
+            return false;
+        }
+
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if(email && email.includes('@')) {
+                showToast(`📧 تم اشتراكك في النشرة البريدية بنجاح! سنرسل لك العروض والنصائح على ${email}`);
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                showToast('⚠️ الرجاء إدخال بريد إلكتروني صحيح');
+            }
+        }
+
+        // تأثير التمرير على الهيدر
+        window.onscroll = function() {
+            let header = document.querySelector('header');
+            if (window.pageYOffset > 50) {
+                header.style.padding = "10px 5%";
+                header.style.boxShadow = "0 5px 15px rgba(0,0,0,0.1)";
+            } else {
+                header.style.padding = "15px 5%";
+                header.style.boxShadow = "none";
+            }
+        };
+
+        // تحميل الملاحظات المحفوظة
+        const savedNote = localStorage.getItem('gardenDiary');
+        if(savedNote) document.getElementById('diaryNote').value = savedNote;
+
+        // تعيين الصفحة الافتراضية من خلال الرابط
+        function getPageFromHash() {
+            const hash = window.location.hash.substring(1);
+            if (hash && document.getElementById(hash)) {
+                showPage(hash);
+            } else {
+                showPage('page1');
+            }
+        }
+
+        window.addEventListener('hashchange', getPageFromHash);
+        getPageFromHash();
+    </script>
+</body>
+</html>
